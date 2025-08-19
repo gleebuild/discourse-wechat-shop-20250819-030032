@@ -1,0 +1,23 @@
+plugins:
+  wechat_shop_enabled:
+    default: false
+    client: true
+  wechat_shop_appid:
+    default: ""
+    client: false
+  wechat_shop_mchid:
+    default: ""
+    client: false
+  wechat_shop_serial_no:
+    default: ""
+    client: false
+  wechat_shop_apiv3_key:
+    default: ""
+    client: false
+  wechat_shop_private_key_pem:
+    type: text
+    default: ""
+    client: false
+  wechat_shop_notify_url:
+    default: ""
+    client: false

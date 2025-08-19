@@ -1,0 +1,11 @@
+en:
+  site_settings:
+    wechat_shop_enabled: "Enable the WeChat Shop plugin"
+    wechat_shop_appid: "WeChat Pay AppID (mp/app)"
+    wechat_shop_mchid: "WeChat Pay MchID"
+    wechat_shop_serial_no: "APIv3 certificate serial number"
+    wechat_shop_apiv3_key: "APIv3 Key (32 bytes)"
+    wechat_shop_private_key_pem: "Merchant private key (PEM text)"
+    wechat_shop_notify_url: "Notify URL (optional, default /wechat-shop/notify)"
+  wechat_shop:
+    title: "WeChat Shop"

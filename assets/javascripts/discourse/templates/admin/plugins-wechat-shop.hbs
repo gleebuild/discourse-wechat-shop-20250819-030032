@@ -1,0 +1,29 @@
+<div class="wechat-shop-admin card">
+  <h2>WeChat Shop - Admin Test</h2>
+  <div class="control-group">
+    <label>Mode</label>
+    <select aria-label="mode" {{on "change" (pick "target.value" (fn (mut this.mode)))}}>
+      <option value="native" selected={{eq this.mode "native"}}>Native (PC扫码)</option>
+      <option value="h5" selected={{eq this.mode "h5"}}>H5（手机浏览器）</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label>Amount (fen)</label>
+    <input type="number" min="1" value={{this.amountFen}} {{on "input" (pick "target.value" (fn (mut this.amountFen)))}} />
+  </div>
+  <div class="control-group">
+    <label>Description</label>
+    <input type="text" value={{this.description}} {{on "input" (pick "target.value" (fn (mut this.description)))}} />
+  </div>
+  <DButton @label="Create order" @action={{this.createOrder}} @icon="credit-card" class="btn-primary" />
+  {{#if this.result}}
+    <pre class="result">{{json-stringify this.result}}</pre>
+    {{#if (and (eq this.mode "native") this.result.data.code_url)}}
+      <p>Scan this QR in WeChat:</p>
+      <img alt="weixin qr" src={{concat "/mini-profiler-resources/includes/vendor/qr?text=" (url-encode this.result.data.code_url)}} />
+    {{/if}}
+    {{#if (and (eq this.mode "h5") this.result.data.h5_url)}}
+      <DButton @label="Open H5 Pay Page" @action={{this.openH5}} @icon="external-link-alt" />
+    {{/if}}
+  {{/if}}
+</div>
